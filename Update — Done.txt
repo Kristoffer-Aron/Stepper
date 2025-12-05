@@ -1,0 +1,31 @@
+Update — Done
+
+What I changed: Refactored Stepper.py into a reusable Stepper class with a safe setup/cleanup and a simple CLI. Added README.md (wiring + usage) and requirements.txt.
+Files updated/added:
+Stepper.py — new class-based implementation + CLI
+README.md — wiring, safety, examples
+requirements.txt — lists RPi.GPIO
+Quick usage (on your Raspberry Pi)
+
+Example: rotate 90° clockwise:
+cd /path/to/Stepper
+sudo python3 Stepper.py --degrees 90 --direction cw --speed 0.002
+
+Use custom pins:
+sudo python3 Stepper.py --pins 17 18 27 22 --degrees 180 --direction ccw
+
+Import from another script:
+from Stepper import Stepper
+s = Stepper([17,18,27,22], step_sleep=0.002)
+s.rotate_degrees(90, clockwise=True)
+s.cleanup()
+
+Notes & safety
+
+Keep motor power and Pi ground common. Prefer an external 5V supply for the motor if current draw is significant.
+Run with sudo (RPi.GPIO usually requires root).
+If RPi.GPIO isn't available on your system, the module raises a clear error — this is expected when editing on a non-Raspberry Pi host.
+Would you like me to:
+
+Add a small mocked test harness so you can run unit-style checks on your desktop, or
+Create a short example script that repeatedly steps the motor (with acceleration limit safeguards)?
